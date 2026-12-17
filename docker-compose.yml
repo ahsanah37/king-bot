@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  king-bot:
+    build: .
+    container_name: king-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./sessions:/app/sessions      # WhatsApp auth sessions (persist across restarts)
+      - ./data:/app/data              # bot_data.json (persist)
+      - ./tmp:/app/tmp                # temp files
+    # Uncomment if you add a web dashboard later:
+    # ports:
+    #   - "20664:20664"
